@@ -11,6 +11,7 @@ from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 from . import accounts, ai, db, engine as E
@@ -79,6 +80,11 @@ class MeaningIn(BaseModel):
     original: str
     rewrite: str
     must_keep: Optional[list[str]] = None
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/api/health")

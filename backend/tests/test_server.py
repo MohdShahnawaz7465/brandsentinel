@@ -13,6 +13,11 @@ class ServerTests(unittest.TestCase):
     def setUp(self):
         self.c = TestClient(server.app)
 
+    def test_root_redirects_to_docs(self):
+        r = self.c.get("/", follow_redirects=False)
+        self.assertIn(r.status_code, (302, 307))
+        self.assertEqual(r.headers.get("location"), "/docs")
+
     def test_health(self):
         r = self.c.get("/api/health").json()
         self.assertTrue(r["ok"])
