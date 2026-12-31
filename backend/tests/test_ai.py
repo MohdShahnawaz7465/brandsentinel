@@ -1,4 +1,3 @@
-import asyncio
 import json
 import pathlib
 import threading
