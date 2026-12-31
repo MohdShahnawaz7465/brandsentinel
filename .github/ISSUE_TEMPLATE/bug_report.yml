@@ -1,0 +1,28 @@
+name: Bug Report
+description: Report a bug in BrandSentinel rules, engine parity, UI, or API
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      placeholder: Describe the unexpected behavior clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: 1. Open Review tab...\n2. Paste sample...\n3. Run check...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Browser Engine (JS)
+        - Backend API / Engine (Python)
+        - Dual-Engine Parity
+        - UI / Accessibility
+        - Auth / Workflow
