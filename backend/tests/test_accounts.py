@@ -6,7 +6,7 @@ import unittest
 from fastapi.testclient import TestClient
 
 os.environ["GROQ_API_KEY"] = ""  # tests never call the real AI
-from app import accounts, auth, db, server  # noqa: E402
+from app import accounts, db, server  # noqa: E402
 
 server.make_provider = lambda: None
 CLAIM = "Our hydration drink is clinically proven to boost energy by 90%."
