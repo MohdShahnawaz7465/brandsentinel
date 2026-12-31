@@ -4,7 +4,7 @@ import unittest
 from fastapi.testclient import TestClient
 
 os.environ["GROQ_API_KEY"] = ""  # tests never call the real AI
-from app import config, server  # noqa: E402
+from app import server  # noqa: E402
 
 server.make_provider = lambda: None
 
