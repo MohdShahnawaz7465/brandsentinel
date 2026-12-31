@@ -1,8 +1,7 @@
 {
   "name": "brandsentinel",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "1.1.0",
+  "description": "Brand governance for marketing copy: deterministic + grounded AI claim checking, role-based approval workflow, and privacy audit receipts.",
   "directories": {
     "doc": "docs",
     "test": "test"
@@ -14,9 +13,17 @@
     "test:e2e": "node test/e2e.js",
     "build": "node build.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "brand-governance",
+    "compliance",
+    "ai-guardrails",
+    "fastapi",
+    "wcag",
+    "privacy",
+    "approval-workflow"
+  ],
+  "author": "Mohd Shahnawaz (Team BLUE STAR)",
+  "license": "MIT",
   "dependencies": {
     "jszip": "^3.10.2"
   },
