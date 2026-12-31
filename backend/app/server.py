@@ -4,6 +4,7 @@ Docs page (try every endpoint in the browser): http://127.0.0.1:8000/docs"""
 from __future__ import annotations
 
 import json
+import logging
 import os
 import time
 from collections import defaultdict, deque
@@ -24,7 +25,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(HERE, "seed.json"), encoding="utf-8") as f:
     SEED = json.load(f)
 
-app = FastAPI(title="BrandSentinel API", version="0.4")
+app = FastAPI(title="BrandSentinel API", version="0.5")
+logger = logging.getLogger("brandsentinel.api")
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    return response
+
+
 # ALLOWED_ORIGINS in .env: comma-separated frontend addresses. "*" (everything) is only for local development.
 ORIGINS = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["*"], allow_headers=["*"])
@@ -77,9 +91,9 @@ class AICompleteIn(BaseModel):
 
 
 class MeaningIn(BaseModel):
-    original: str
-    rewrite: str
-    must_keep: Optional[list[str]] = None
+    original: str = Field(..., max_length=20000)
+    rewrite: str = Field(..., max_length=20000)
+    must_keep: Optional[list[str]] = Field(default=None, max_length=20)
 
 
 @app.get("/", include_in_schema=False)
@@ -144,4 +158,5 @@ async def ai_complete(body: AICompleteIn, request: Request):
         prompt = E.redact(body.prompt, SEED["sources"].get("confidential"))["text"]
         return await provider.call(prompt)
     except Exception as e:
-        raise HTTPException(502, "The AI step failed: " + (str(e) or e.__class__.__name__))
+        logger.warning("AI completion failed: %s", e.__class__.__name__)
+        raise HTTPException(502, "The AI provider failed to respond. Retry shortly or use rules-only mode.")
