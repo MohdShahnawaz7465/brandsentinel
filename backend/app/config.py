@@ -19,5 +19,5 @@ def load_env(path: str = ENV_PATH) -> bool:
             k, v = k.strip(), v.strip()
             if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
                 v = v[1:-1]
-            os.environ[k] = v
+            os.environ.setdefault(k, v)
     return True
