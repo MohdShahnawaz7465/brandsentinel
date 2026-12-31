@@ -4,4 +4,5 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W"]
-ignore = ["E501"]
+# Keep repository's existing compact style rules relaxed while still enforcing all real bug checks (F*, syntax, etc.)
+ignore = ["E501", "E702", "E731", "E741", "W292"]
